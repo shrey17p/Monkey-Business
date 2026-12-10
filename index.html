@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkey Business</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="damage-numbers"></div>
+        <div id="hit-vignette"></div>
+        <div id="levelup-flash"></div>
+        <div id="streak-notify"></div>
+
+        <!-- Top XP Bar -->
+        <div id="xp-bar-container" style="display:none;">
+            <div id="xp-fill"></div>
+        </div>
+
+        <!-- Boss Alert Banner & Boss HP Bar -->
+        <div id="boss-banner" style="display:none;">🏴‍☠️ PIRATE CAPTAIN INCOMING!</div>
+        <div id="boss-hp-wrap" style="display:none;">
+            <div class="boss-hp-label">☠️ PIRATE CAPTAIN</div>
+            <div class="boss-hp-bar"><div id="boss-hp-fill"></div></div>
+        </div>
+        <div id="fever-banner" style="display:none;">⚡ FEVER MODE! 2X SPEED & ATTACK!</div>
+
+        <!-- HUD -->
+        <div id="hud" style="display:none;">
+            <!-- Top Center: Wave, Timer & Score Pills -->
+            <div id="top-stats">
+                <div class="wave-badge" id="wave-badge">WAVE 1</div>
+                <div id="timer">00:00</div>
+                <div class="stat-pills">
+                    <span class="stat-pill phone">📱 <b id="phone-counter">0</b></span>
+                    <span class="stat-pill kill">💥 <b id="kill-counter">0</b></span>
+                </div>
+            </div>
+
+            <!-- Top-Right: Minimap + Sound Toggle -->
+            <div id="top-right-panel">
+                <div id="minimap-wrap">
+                    <canvas id="minimap" width="144" height="144"></canvas>
+                    <div class="minimap-label">ISLAND RADAR</div>
+                </div>
+                <button id="mute-btn" class="hud-btn" title="Toggle Sound [M]">🔊 SOUND</button>
+            </div>
+
+            <!-- Top-Left: Compact Game Loadout Dock -->
+            <div id="loadout-dock">
+                <div id="weapon-slots" class="dock-row"></div>
+                <div id="passive-slots" class="dock-row"></div>
+            </div>
+
+            <!-- Bottom-Center: Dash Bar + Avatar + Level + Glossy HP Bar -->
+            <div id="hp-container">
+                <div class="dash-pill">
+                    <span id="dash-label">[SPACE] BANANA DASH READY</span>
+                    <div class="dash-bar"><div id="dash-fill"></div></div>
+                </div>
+                <div class="hp-row">
+                    <div class="avatar-badge">🐒<span id="level-badge">1</span></div>
+                    <div class="hp-bar-wrap">
+                        <div id="hp-bar"><div id="hp-fill"></div></div>
+                        <div id="hp-text">100 / 100</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Menu -->
+        <div id="main-menu" class="ui-overlay">
+            <div class="menu-content">
+                <div class="menu-badge">📱 PHONE THIEF ON THE LOOSE 🌴</div>
+                <h1 class="game-title">MONKEY<br>BUSINESS</h1>
+                <div class="game-title-sub">TROPICAL ISLAND SURVIVAL</div>
+                <p class="game-lore">
+                    You snatched smartphones from tourists across the island.<br>
+                    Now the whole beach is furious — dodge angry crowds, crabs &amp; seagulls while slinging bananas!
+                </p>
+                <button id="start-btn" class="menu-btn" disabled>LOADING ASSETS...</button>
+                <div class="controls-summary">
+                    <div class="control-item"><span class="control-key">WASD / ↑↓←→</span>Run</div>
+                    <div class="control-item"><span class="control-key">SPACE</span>Banana Dash</div>
+                    <div class="control-item"><span class="control-key">AUTO</span>Throw Gear</div>
+                    <div class="control-item"><span class="control-key">1 / 2 / 3</span>Upgrades</div>
+                    <div class="control-item"><span class="control-key">M</span>Mute Music</div>
+                    <div class="control-item"><span class="control-key">ESC</span>Pause</div>
+                </div>
+                <p class="menu-hint">Collect 📱 Phones, 🐚 Shells &amp; 🏆 Chests to evolve your tropical arsenal!</p>
+            </div>
+        </div>
+
+        <!-- Level Up Modal -->
+        <div id="levelup-modal" class="modal-overlay" style="display:none;">
+            <div class="levelup-panel">
+                <h2>🍌 LEVEL UP!</h2>
+                <p class="levelup-sub">Pick your next tropical upgrade</p>
+                <div id="upgrade-cards" class="upgrade-cards"></div>
+            </div>
+        </div>
+
+        <!-- Pause Modal -->
+        <div id="pause-modal" class="modal-overlay" style="display:none;">
+            <div class="menu-content">
+                <h2>⏸ PAUSED</h2>
+                <button id="resume-btn" class="menu-btn">RESUME</button>
+                <button id="restart-btn" class="menu-btn secondary" style="margin-top:14px;">RESTART</button>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameover-screen" class="ui-overlay" style="display:none;">
+            <div class="menu-content">
+                <h1 class="gameover-title">BUSTED!</h1>
+                <p class="gameover-sub">The tourists caught you!</p>
+                <div id="run-stats" class="run-stats"></div>
+                <button id="play-again-btn" class="menu-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
